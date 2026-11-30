@@ -77,7 +77,7 @@ npm run dev
 - **AST Parser**: Meriyah (JavaScript/TypeScript parser)
 - **Build System**: TypeScript compiler with project references
 - **Testing**: Node.js native test runner with c8 coverage
-- **Linting**: ESLint with TypeScript support
+- **Linting**: oxlint with TypeScript support (`@openally/config.oxlint`)
 - **Package Management**: npm workspaces with changesets for versioning
 
 ## Key Directories

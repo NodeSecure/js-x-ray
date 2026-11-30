@@ -62,13 +62,13 @@ describe("estree.getCallExpressionArguments", () => {
   });
 
   test("resolve the TemplateLiteral and return is Literal value", () => {
-    /* eslint-disable-next-line no-template-curly-in-string */
+    /* oxlint-disable-next-line no-template-curly-in-string */
     const [astNode] = parseScript("foo(`hello ${name}`);").body;
     const args = getCallExpressionArguments(
       getExpressionFromStatement(astNode)
     );
 
-    /* eslint-disable-next-line no-template-curly-in-string */
+    /* oxlint-disable-next-line no-template-curly-in-string */
     assert.deepEqual(args, ["hello ${0}"]);
   });
 });

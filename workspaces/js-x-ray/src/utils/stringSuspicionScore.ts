@@ -13,7 +13,7 @@ function stringLength(
   }
 
   // Fast path: ASCII-only strings have grapheme count === char count
-  // eslint-disable-next-line no-control-regex
+  /* oxlint-disable-next-line no-control-regex */
   if (string.length <= 128 || !/[^\u0000-\u007F]/.test(string)) {
     return string.length;
   }

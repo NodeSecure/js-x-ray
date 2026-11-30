@@ -191,7 +191,7 @@ describe("EntryFilesAnalyser", () => {
     );
     await Array.fromAsync(generator);
 
-    for (const [from, to] of [...entryFilesAnalyser.dependencies.findCycles()]) {
+    for (const [from, to] of entryFilesAnalyser.dependencies.findCycles()) {
       assert.ok(path.isAbsolute(from));
       assert.ok(path.isAbsolute(to));
       assert.ok(from.startsWith(kFixtureURLPath));

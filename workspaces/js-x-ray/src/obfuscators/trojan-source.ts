@@ -1,4 +1,4 @@
-/* eslint-disable no-misleading-character-class */
+/* oxlint-disable no-misleading-character-class */
 /**
  * This code has been copy-pasted from:
  * https://github.com/lirantal/anti-trojan-source
@@ -15,7 +15,7 @@
  * The /u flag is required for the supplementary-plane range \u{E0100}-\u{E01EF}.
  */
 const kConfusableRegex =
-  // eslint-disable-next-line @stylistic/max-len
+  // oxlint-disable-next-line @stylistic/max-len
   /[\u00A0\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060\u2063\u2066-\u2069\uFE00-\uFE0F\uFEFF\u{E0100}-\u{E01EF}]/u;
 
 export function verify(

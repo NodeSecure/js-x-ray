@@ -1,4 +1,4 @@
-/* eslint-disable @stylistic/max-len */
+/* oxlint-disable @stylistic/max-len */
 // Import Node.js Dependencies
 import assert from "node:assert/strict";
 import { test } from "node:test";

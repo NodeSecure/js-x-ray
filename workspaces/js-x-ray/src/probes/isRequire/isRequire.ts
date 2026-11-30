@@ -1,5 +1,3 @@
-/* eslint-disable consistent-return */
-
 // Import Third-party Dependencies
 import type { ESTree } from "meriyah";
 
@@ -94,7 +92,7 @@ function main(
     case "Identifier":
       if (sourceFile.tracer.literalIdentifiers.has(arg.name)) {
         sourceFile.addDependency(
-          sourceFile.tracer.literalIdentifiers.get(arg.name)?.value!,
+          sourceFile.tracer.literalIdentifiers.get(arg.name)!.value,
           node.loc
         );
       }

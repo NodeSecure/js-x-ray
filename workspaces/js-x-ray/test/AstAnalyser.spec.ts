@@ -1,6 +1,6 @@
-/* eslint-disable max-nested-callbacks */
+/* oxlint-disable max-nested-callbacks */
 
-/* eslint-disable max-lines */
+/* oxlint-disable max-lines */
 // Import Node.js Dependencies
 import assert from "node:assert";
 import { readFileSync, unlinkSync, writeFileSync } from "node:fs";

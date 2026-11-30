@@ -1,4 +1,4 @@
-/* eslint-disable @stylistic/max-len */
+/* oxlint-disable @stylistic/max-len */
 export interface Base64Options {
   allowMime?: boolean;
   mimeRequired?: boolean;
