@@ -17,7 +17,7 @@ export function getCallExpressionArguments(
   const { externalIdentifierLookup = noop } = options;
 
   if (
-    // eslint-disable-next-line no-eq-null
+    // oxlint-disable-next-line no-eq-null
     node == null ||
     node.type !== "CallExpression" ||
     node.arguments.length === 0

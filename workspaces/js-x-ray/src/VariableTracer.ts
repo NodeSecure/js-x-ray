@@ -229,7 +229,7 @@ export class VariableTracer extends EventEmitter {
   ): null | TracedIdentifierReport {
     const { removeGlobalIdentifier = false } = options;
     if (removeGlobalIdentifier) {
-      // eslint-disable-next-line no-param-reassign
+      // oxlint-disable-next-line no-param-reassign
       identifierOrMemberExpr = kGlobalIdentifiersRemover(identifierOrMemberExpr);
     }
 

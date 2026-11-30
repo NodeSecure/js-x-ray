@@ -1,4 +1,4 @@
-/* eslint-disable no-template-curly-in-string */
+/* oxlint-disable no-template-curly-in-string */
 // Import Node.js Dependencies
 import assert from "node:assert";
 import { describe, test } from "node:test";

@@ -32,7 +32,7 @@ export class WalkerBase {
     };
   }
 
-  // eslint-disable-next-line max-params
+  // oxlint-disable-next-line max-params
   replace(
     parent: ESTree.Node | null | undefined,
     prop: string | number | symbol | null | undefined,
