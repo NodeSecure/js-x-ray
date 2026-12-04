@@ -5,7 +5,6 @@ import type { ESTree } from "meriyah";
 import { defineProbe } from "../defineProbe.ts";
 import { getMemberExpressionIdentifier, isMemberExpression } from "../estree/index.ts";
 import { SourceFile } from "../SourceFile.ts";
-import { generateWarning } from "../warnings.ts";
 
 function validateNode(
   node: ESTree.Literal | ESTree.MemberExpression
@@ -35,12 +34,10 @@ function main(
 ) {
   const { sourceFile, data, signals } = options;
 
-  sourceFile.warnings.push(
-    generateWarning("prototype-pollution", {
-      value: data === "literal" ? "__proto__" : data!,
-      location: node.loc ?? null
-    })
-  );
+  sourceFile.addWarning("prototype-pollution", {
+    value: data === "literal" ? "__proto__" : data!,
+    location: node.loc ?? null
+  });
 
   return data === "literal" ? undefined : signals.Skip;
 }

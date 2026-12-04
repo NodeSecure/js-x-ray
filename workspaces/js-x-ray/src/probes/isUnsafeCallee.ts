@@ -10,7 +10,6 @@ import {
   isLiteral
 } from "../estree/index.ts";
 import { CALL_EXPRESSION_IDENTIFIER } from "../contants.ts";
-import { generateWarning } from "../warnings.ts";
 
 /**
  * @description Detect unsafe statement
@@ -44,11 +43,10 @@ function main(
     return signals.Skip;
   }
 
-  const warning = generateWarning("unsafe-stmt", {
+  sourceFile.addWarning("unsafe-stmt", {
     value: calleeName,
     location: node.loc
   });
-  sourceFile.warnings.push(warning);
 
   return signals.Skip;
 }

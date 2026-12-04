@@ -20,7 +20,9 @@ import {
 } from "./utils/index.ts";
 import {
   generateWarning,
-  type Warning
+  type GenerateWarningOptions,
+  type Warning,
+  type WarningName
 } from "./warnings.ts";
 import { CollectableSetRegistry } from "./CollectableSetRegistry.ts";
 
@@ -65,6 +67,16 @@ export class SourceFile {
     this.packageName = options?.packageName;
   }
 
+  addWarning<T extends WarningName>(
+    kind: T,
+    options: GenerateWarningOptions
+  ): Warning<T> {
+    const warning = generateWarning(kind, options);
+    this.warnings.push(warning);
+
+    return warning;
+  }
+
   addDependency(
     name: string,
     location?: ESTree.SourceLocation | null,
@@ -95,12 +107,10 @@ export class SourceFile {
     }
 
     if (this.dependencyAutoWarning) {
-      this.warnings.push(
-        generateWarning("unsafe-import", {
-          value: dependencyName,
-          location: location || void 0
-        })
-      );
+      this.addWarning("unsafe-import", {
+        value: dependencyName,
+        location: location || void 0
+      });
     }
   }
 
@@ -119,7 +129,7 @@ export class SourceFile {
       return;
     }
 
-    this.warnings.push(generateWarning("encoded-literal", { value, location }));
+    this.addWarning("encoded-literal", { value, location });
     this.encodedLiterals.set(value, String(this.warnings.length - 1));
   }
 
@@ -159,9 +169,7 @@ export class SourceFile {
   ): { idsLengthAvg: number; stringScore: number; warnings: Warning[]; } {
     const obfuscatorName = this.deobfuscator.assertObfuscation();
     if (obfuscatorName !== null) {
-      this.warnings.push(
-        generateWarning("obfuscated-code", { value: obfuscatorName })
-      );
+      this.addWarning("obfuscated-code", { value: obfuscatorName });
     }
 
     let filteredLen = 0;
@@ -176,20 +184,14 @@ export class SourceFile {
     const stringScore = sum(this.deobfuscator.literalScores);
 
     if (!isMinified && filteredLen > 5 && idsLengthAvg <= 1.5) {
-      this.warnings.push(
-        generateWarning("short-identifiers", { value: String(idsLengthAvg) })
-      );
+      this.addWarning("short-identifiers", { value: String(idsLengthAvg) });
     }
     if (stringScore >= 3) {
-      this.warnings.push(
-        generateWarning("suspicious-literal", { value: String(stringScore) })
-      );
+      this.addWarning("suspicious-literal", { value: String(stringScore) });
     }
 
     if (this.encodedLiterals.size > kMaximumEncodedLiterals) {
-      this.warnings.push(
-        generateWarning("suspicious-file", { value: null })
-      );
+      this.addWarning("suspicious-file", { value: null });
       this.warnings = this.warnings
         .filter((warning) => warning.kind !== "encoded-literal");
     }

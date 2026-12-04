@@ -7,6 +7,7 @@ import { DefaultCollectableSet } from "../src/CollectableSet.ts";
 import { CollectableSetRegistry } from "../src/CollectableSetRegistry.ts";
 import type { Dependency } from "../src/AstAnalyser.ts";
 import { SourceFile, SourceFilePath } from "../src/SourceFile.ts";
+import { generateWarning } from "../src/warnings.ts";
 
 type DependencyWithSpec = Dependency & {
   spec: string;
@@ -19,6 +20,25 @@ describe("SourceFile", () => {
 
       assert.ok(sourceFile.path instanceof SourceFilePath);
       assert.strictEqual(sourceFile.path.location, "/path/to/file.js");
+    });
+  });
+
+  describe("addWarning", () => {
+    it("should generate, store and return a warning", () => {
+      const sourceFile = new SourceFile("file.js");
+      const options = {
+        value: "eval",
+        location: {
+          start: { line: 1, column: 0 },
+          end: { line: 1, column: 4 }
+        }
+      };
+
+      const warning = sourceFile.addWarning("unsafe-stmt", options);
+
+      assert.deepEqual(warning, generateWarning("unsafe-stmt", options));
+      assert.strictEqual(sourceFile.warnings.length, 1);
+      assert.strictEqual(sourceFile.warnings[0], warning);
     });
   });
 

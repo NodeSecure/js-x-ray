@@ -11,7 +11,6 @@ import type {
   ProbeContext
 } from "../ProbeRunner.ts";
 import { defineProbe } from "../defineProbe.ts";
-import { generateWarning } from "../warnings.ts";
 import { traceAll } from "./tracing.ts";
 
 // CONSTANTS
@@ -183,9 +182,7 @@ function main(
 ) {
   const { sourceFile, data: prototypeName } = options;
 
-  sourceFile.warnings.push(
-    generateWarning("monkey-patch", { value: prototypeName, location: node.loc })
-  );
+  sourceFile.addWarning("monkey-patch", { value: prototypeName, location: node.loc });
 }
 
 export default defineProbe({
