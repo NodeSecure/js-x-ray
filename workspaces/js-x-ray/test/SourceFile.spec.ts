@@ -24,7 +24,7 @@ describe("SourceFile", () => {
   });
 
   describe("addWarning", () => {
-    it("should generate, store and return a warning", () => {
+    it("should generate and store a warning", () => {
       const sourceFile = new SourceFile("file.js");
       const options = {
         value: "eval",
@@ -34,11 +34,9 @@ describe("SourceFile", () => {
         }
       };
 
-      const warning = sourceFile.addWarning("unsafe-stmt", options);
+      sourceFile.addWarning("unsafe-stmt", options);
 
-      assert.deepEqual(warning, generateWarning("unsafe-stmt", options));
-      assert.strictEqual(sourceFile.warnings.length, 1);
-      assert.strictEqual(sourceFile.warnings[0], warning);
+      assert.deepEqual(sourceFile.warnings, [generateWarning("unsafe-stmt", options)]);
     });
   });
 

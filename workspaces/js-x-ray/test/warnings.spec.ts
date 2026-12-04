@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 // Import Internal Dependencies
 import { rootLocation } from "../src/utils/index.ts";
+import type { SourceArrayLocation } from "../src/utils/toArrayLocation.ts";
 import { generateWarning } from "../src/warnings.ts";
 
 test("Given an encoded-literal kind it should generate a warning with deep location array", () => {
@@ -44,6 +45,20 @@ test("Given weak-crypto kind it should generate a warning with value, location a
     severity: "Information",
     experimental: false
   });
+});
+
+test("Given an array of converted locations it should keep them as they are", () => {
+  const location: SourceArrayLocation[] = [
+    [[1, 0], [1, 4]],
+    [[3, 2], [3, 8]]
+  ];
+
+  const result = generateWarning("log-usage", {
+    value: "console.log",
+    location
+  });
+
+  assert.deepEqual(result.location, location);
 });
 
 test("Given a known warning kind with a custom severity, it should override the default severity", () => {

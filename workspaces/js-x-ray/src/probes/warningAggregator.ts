@@ -57,8 +57,8 @@ export function pushAggregatedWarning(
     return;
   }
 
-  const warning = sourceFile.addWarning(kind, {
-    value: (formatValue ? values.map(formatValue) : values).join(", ")
+  sourceFile.addWarning(kind, {
+    value: (formatValue ? values.map(formatValue) : values).join(", "),
+    location: Object.values(locations).flat()
   });
-  warning.location = Object.values(locations).flat();
 }
