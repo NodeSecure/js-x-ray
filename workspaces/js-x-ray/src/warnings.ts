@@ -186,7 +186,7 @@ export const warnings = Object.freeze({
 }) satisfies Record<WarningName, Pick<Warning, "experimental" | "i18n" | "severity">>;
 
 export interface GenerateWarningOptions {
-  location?: ESTree.SourceLocation | null;
+  location?: ESTree.SourceLocation | SourceArrayLocation[] | null;
   file?: string | null;
   value: string | null;
   source?: string;
@@ -207,12 +207,13 @@ export function generateWarning<T extends WarningName>(
     severity = warnings[kind].severity
   } = options;
   const location = options.location ?? rootLocation();
+  const isArrayLocation = Array.isArray(location);
 
   if (kind === "encoded-literal") {
     return {
       kind,
       value,
-      location: [toArrayLocation(location)],
+      location: isArrayLocation ? location : [toArrayLocation(location)],
       source,
       ...warnings[kind]
     };
@@ -220,7 +221,7 @@ export function generateWarning<T extends WarningName>(
 
   return {
     kind,
-    location: toArrayLocation(location),
+    location: isArrayLocation ? location : toArrayLocation(location),
     source,
     ...warnings[kind],
     severity,

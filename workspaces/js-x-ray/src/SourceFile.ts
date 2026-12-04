@@ -70,11 +70,8 @@ export class SourceFile {
   addWarning<T extends WarningName>(
     kind: T,
     options: GenerateWarningOptions
-  ): Warning<T> {
-    const warning = generateWarning(kind, options);
-    this.warnings.push(warning);
-
-    return warning;
+  ): void {
+    this.warnings.push(generateWarning(kind, options));
   }
 
   addDependency(
