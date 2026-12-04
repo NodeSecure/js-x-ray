@@ -6,7 +6,6 @@ import type { ProbeContext, ProbeMainContext } from "../../ProbeRunner.ts";
 import { defineProbe } from "../../defineProbe.ts";
 import { isCallExpression, isFunctionNode, isIdentifier, isMemberExpression } from "../../estree/types.ts";
 import { getParamNames } from "../../estree/index.ts";
-import { generateWarning } from "../../warnings.ts";
 import {
   VariableTracer,
   type ReturnValueEventPayload
@@ -134,12 +133,10 @@ function bcryptHashCall(
     shuckingVars.has(hashArgument.name);
 
   if (isVariableShucking || isShuckingPrehash(hashArgument)) {
-    ctx.sourceFile.warnings.push(
-      generateWarning("crypto.password-shucking", {
-        value: null,
-        location: bcryptNode.loc
-      })
-    );
+    ctx.sourceFile.addWarning("crypto.password-shucking", {
+      value: null,
+      location: bcryptNode.loc
+    });
   }
 }
 

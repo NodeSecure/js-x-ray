@@ -4,7 +4,6 @@ import type { ESTree } from "meriyah";
 // Import Internal Dependencies
 import type { ProbeContext, ProbeMainContext } from "../ProbeRunner.ts";
 import { defineProbe } from "../defineProbe.ts";
-import { generateWarning } from "../warnings.ts";
 import { matchTracedCall, traceAllFromModule, type ModuleScopedIdentifier } from "./tracing.ts";
 
 // CONSTANTS
@@ -62,11 +61,10 @@ function main(
 ) {
   const [, methodName] = (ctx.data as string).split(".");
 
-  const warning = generateWarning("synchronous-io", {
+  ctx.sourceFile.addWarning("synchronous-io", {
     value: methodName,
     location: node.loc
   });
-  ctx.sourceFile.warnings.push(warning);
 }
 
 export default defineProbe({

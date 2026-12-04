@@ -8,7 +8,7 @@ import {
   toArrayLocation,
   type SourceArrayLocation
 } from "../utils/toArrayLocation.ts";
-import { generateWarning, type WarningName } from "../warnings.ts";
+import type { WarningName } from "../warnings.ts";
 
 /**
  * Probe context shape for probes reporting one warning per analysed file
@@ -57,12 +57,8 @@ export function pushAggregatedWarning(
     return;
   }
 
-  const warning = generateWarning(kind, {
+  const warning = sourceFile.addWarning(kind, {
     value: (formatValue ? values.map(formatValue) : values).join(", ")
   });
-
-  sourceFile.warnings.push({
-    ...warning,
-    location: Object.values(locations).flat()
-  });
+  warning.location = Object.values(locations).flat();
 }

@@ -12,7 +12,6 @@ import {
 import type { ProbeContext, ProbeMainContext } from "../../ProbeRunner.ts";
 import { defineProbe } from "../../defineProbe.ts";
 import { isStringLiteral } from "../../estree/types.ts";
-import { generateWarning } from "../../warnings.ts";
 import { RequireCallExpressionWalker } from "./RequireCallExpressionWalker.ts";
 
 function validateNodeRequire(
@@ -97,9 +96,7 @@ function main(
         );
       }
       else {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
       }
       break;
 
@@ -121,9 +118,7 @@ function main(
         .trim();
 
       if (value === "") {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
       }
       else {
         sourceFile.addDependency(value, node.loc);
@@ -137,9 +132,7 @@ function main(
         sourceFile.addDependency(toLiteral(arg), node.loc);
       }
       else {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
       }
       break;
     }
@@ -147,9 +140,7 @@ function main(
     // require("ht" + "tp");
     case "BinaryExpression": {
       if (arg.operator !== "+") {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
         break;
       }
 
@@ -162,9 +153,7 @@ function main(
         sourceFile.addDependency([...iter].join(""), node.loc);
       }
       catch {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
       }
       break;
     }
@@ -176,9 +165,7 @@ function main(
       dependencies.forEach((depName) => sourceFile.addDependency(depName, node.loc, true));
 
       if (triggerWarning) {
-        sourceFile.warnings.push(
-          generateWarning("unsafe-import", { value: null, location })
-        );
+        sourceFile.addWarning("unsafe-import", { value: null, location });
       }
 
       // We skip walking the tree to avoid anymore warnings...
@@ -186,9 +173,7 @@ function main(
     }
 
     default:
-      sourceFile.warnings.push(
-        generateWarning("unsafe-import", { value: null, location })
-      );
+      sourceFile.addWarning("unsafe-import", { value: null, location });
   }
 
   return;

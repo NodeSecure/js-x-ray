@@ -237,9 +237,7 @@ export class AstAnalyser extends EventEmitter<AstAnalyserEvents> {
 
     source.sensitivity = this.#sensitivity;
     if (trojan.verify(str)) {
-      source.warnings.push(
-        generateWarning("obfuscated-code", { value: "trojan-source" })
-      );
+      source.addWarning("obfuscated-code", { value: "trojan-source" });
     }
 
     const probeRunner = new ProbeRunner(source, this.probes);

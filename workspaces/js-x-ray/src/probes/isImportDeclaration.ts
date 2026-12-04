@@ -5,7 +5,6 @@ import type { ESTree } from "meriyah";
 import type { ProbeMainContext } from "../ProbeRunner.ts";
 import { defineProbe } from "../defineProbe.ts";
 import { isStringLiteral } from "../estree/types.ts";
-import { generateWarning } from "../warnings.ts";
 
 /**
  * @description Search for ESM ImportDeclaration
@@ -58,11 +57,7 @@ function main(
      */
     "file:"
   ].some((suspiciousPath) => specifier.startsWith(suspiciousPath))) {
-    sourceFile.warnings.push(
-      generateWarning(
-        "unsafe-import", { value: specifier, location: node.loc }
-      )
-    );
+    sourceFile.addWarning("unsafe-import", { value: specifier, location: node.loc });
   }
   sourceFile.addDependency(specifier, node.loc);
 }
