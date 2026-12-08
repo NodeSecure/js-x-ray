@@ -203,7 +203,7 @@ export class AstAnalyser extends EventEmitter<AstAnalyserEvents> {
       probes = [...probes, ...optionalProbes];
     }
 
-    this.probes = probes;
+    this.probes = [...new Set(probes)];
   }
 
   analyse(

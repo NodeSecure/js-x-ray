@@ -9,7 +9,12 @@ import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
 
 // Import Internal Dependencies
-import { AstAnalyser, type Dependency, JsSourceParser } from "../src/index.ts";
+import {
+  AstAnalyser,
+  type AstAnalyserOptions,
+  type Dependency,
+  JsSourceParser
+} from "../src/index.ts";
 import { ProbeRunner } from "../src/ProbeRunner.ts";
 import { SourceFile } from "../src/SourceFile.ts";
 import { FakeSourceParser } from "./fixtures/FakeSourceParser.ts";
@@ -1012,6 +1017,20 @@ describe("AstAnalyser", () => {
       assert.ok(probeNames.has("isWeakScrypt"));
       assert.ok(probeNames.has("isWeakBcrypt"));
       assert.ok(probeNames.has("isPasswordShucking"));
+    });
+
+    it("should add a probe once even when it is selected more than once", () => {
+      const optionsSelectingAProbeTwice: AstAnalyserOptions[] = [
+        { optionalWarnings: ["synchronous-io", "synchronous-io"] },
+        { optionalWarnings: ["crypto.*", "crypto.weak-scrypt"] },
+        { customProbes: [ProbeRunner.Defaults[0]] }
+      ];
+
+      for (const options of optionsSelectingAProbeTwice) {
+        const { probes } = new AstAnalyser(options);
+
+        assert.strictEqual(new Set(probes).size, probes.length, JSON.stringify(options));
+      }
     });
   });
 });
