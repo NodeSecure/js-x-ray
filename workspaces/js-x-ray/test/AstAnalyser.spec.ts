@@ -128,6 +128,18 @@ describe("AstAnalyser", () => {
       );
     });
 
+    it("should keep analysing the file when an eval string does not parse", () => {
+      const { warnings } = getAnalyser().analyse(`
+    eval("{");
+    eval("require(foo)");
+  `);
+
+      assert.deepEqual(
+        warnings.map((warning) => warning.kind),
+        ["unsafe-stmt", "unsafe-stmt", "unsafe-import"]
+      );
+    });
+
     it("should throw a 'suspicious-literal' warning when given a code with a suspicious string", () => {
       const suspectString = readFileSync(
         new URL("suspect-string.js", kFixtureURL),
