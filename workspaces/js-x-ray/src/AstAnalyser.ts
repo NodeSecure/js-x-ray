@@ -296,11 +296,10 @@ export class AstAnalyser extends EventEmitter<AstAnalyserEvents> {
             isEvalCallExpr(probeNode) &&
             isStringLiteral(probeNode.arguments[0])
           ) {
-            const evalBody = AstAnalyser.DefaultParser.parse(
-              probeNode.arguments[0].value,
-              void 0
-            );
-            recursiveWalkEnter(evalBody, probeRunner);
+            const evalBody = parseEvalCode(probeNode.arguments[0].value);
+            if (evalBody !== null) {
+              recursiveWalkEnter(evalBody, probeRunner);
+            }
           }
         }
       );
@@ -502,6 +501,17 @@ function isEvalCallExpr(
     isCallExpression(node) &&
     getCallExpressionIdentifier(node, { resolveCallExpression: true }) === "eval"
   );
+}
+
+function parseEvalCode(
+  code: string
+): ESTree.Program["body"] | null {
+  try {
+    return AstAnalyser.DefaultParser.parse(code, void 0);
+  }
+  catch {
+    return null;
+  }
 }
 
 function isPattern(warning: OptionalWarningName | `${string}.*`): warning is `${string}.*` {
