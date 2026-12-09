@@ -6,8 +6,10 @@ import { Hex } from "../../utils/index.ts";
 import { concatBinaryExpression } from "./concatBinaryExpression.ts";
 import {
   type DefaultOptions,
-  isStringLiteral,
-  noop
+  isCallExpression,
+  isIdentifier,
+  isMemberExpression,
+  isStringLiteral
 } from "../types.ts";
 
 /**
@@ -17,67 +19,53 @@ export function* getMemberExpressionIdentifier(
   node: ESTree.MemberExpression,
   options: DefaultOptions = {}
 ): IterableIterator<string> {
-  const { externalIdentifierLookup = noop } = options;
-
-  switch (node.object.type) {
-    // Chain with another MemberExpression
-    case "MemberExpression":
-      yield* getMemberExpressionIdentifier(node.object, options);
-      break;
-    case "Identifier":
-      yield node.object.name;
-      break;
-    // Literal is used when the property is computed
-    case "Literal":
-      if (typeof node.object.value === "string") {
-        yield node.object.value;
-      }
-      break;
+  const chain: ESTree.MemberExpression[] = [];
+  let innermost: ESTree.Node = node;
+  while (isMemberExpression(innermost)) {
+    chain.push(innermost);
+    innermost = innermost.object;
   }
 
-  switch (node.property.type) {
-    case "Identifier": {
-      const identifierValue = externalIdentifierLookup(node.property.name);
-      if (identifierValue === null) {
-        yield node.property.name;
-      }
-      else {
-        yield identifierValue;
-      }
+  if (isIdentifier(innermost)) {
+    yield innermost.name;
+  }
+  else if (isStringLiteral(innermost)) {
+    yield innermost.value;
+  }
 
-      break;
-    }
-    // Literal is used when the property is computed
-    case "Literal":
-      if (typeof node.property.value === "string") {
-        yield node.property.value;
-      }
-      break;
-
-    // foo.bar[callexpr()]
-    case "CallExpression": {
-      const [firstArgument] = node.property.arguments;
-      const decodedHex = isStringLiteral(firstArgument) ?
-        Hex.decode(firstArgument.value) :
-        null;
-      if (decodedHex !== null) {
-        yield decodedHex;
-      }
-      break;
-    }
-
-    // foo.bar["k" + "e" + "y"]
-    case "BinaryExpression": {
-      let literal = "";
-      for (const part of concatBinaryExpression(node.property, options)) {
-        literal += part;
-      }
-      if (literal.trim() !== "") {
-        yield literal;
-      }
-      break;
+  for (const { property } of chain.reverse()) {
+    const propertyName = getPropertyName(property, options);
+    if (propertyName !== null) {
+      yield propertyName;
     }
   }
+}
+
+function getPropertyName(
+  property: ESTree.MemberExpression["property"],
+  options: DefaultOptions
+): string | null {
+  if (isIdentifier(property)) {
+    return options.externalIdentifierLookup?.(property.name) ?? property.name;
+  }
+  // Literal is used when the property is computed
+  if (isStringLiteral(property)) {
+    return property.value;
+  }
+  // foo.bar[callexpr()]
+  if (isCallExpression(property)) {
+    const [firstArgument] = property.arguments;
+
+    return isStringLiteral(firstArgument) ? Hex.decode(firstArgument.value) : null;
+  }
+  // foo.bar["k" + "e" + "y"]
+  if (property.type === "BinaryExpression") {
+    const literal = [...concatBinaryExpression(property, options)].join("");
+
+    return literal.trim() === "" ? null : literal;
+  }
+
+  return null;
 }
 
 /**

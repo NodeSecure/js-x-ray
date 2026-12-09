@@ -83,4 +83,13 @@ describe("estree.getMemberExpressionIdentifier", () => {
     assert.strictEqual(iterResult.isMatching, true);
     assert.strictEqual(iterResult.elapsedSteps, 3);
   });
+
+  test("it must return every part of a chain too deep for a recursive walk", () => {
+    const chainLength = 4000;
+    const [astNode] = parseScript(`a${".b".repeat(chainLength)}`).body;
+
+    const parts = [...getMemberExpressionIdentifier(getExpressionFromStatement(astNode))];
+
+    assert.strictEqual(parts.length, chainLength + 1);
+  });
 });
