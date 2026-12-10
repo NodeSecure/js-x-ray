@@ -63,6 +63,7 @@ export type ProbeContext<T extends ProbeContextDef = ProbeContextDef> = {
 export type ProbeMainContext<T extends ProbeContextDef = ProbeContextDef> = ProbeContext<T> & {
   data?: any;
   signals: typeof ProbeRunner.Signals;
+  skipNode: (node: ESTree.Node) => void;
 };
 
 export type ProbeValidationCallback<
@@ -105,6 +106,7 @@ export class ProbeRunner {
   #probeMainCtx = new Map<Probe, ProbeMainContext>();
   #nodeTypeIndex = new Map<ProbeNodeType, Probe[]>();
   #catchAllProbes: Probe[] = [];
+  #skippedNodes = new WeakSet<ESTree.Node>();
   #callExprIdentifierOptions: GetCallExpressionIdentifierOptions;
 
   static Signals = Object.freeze({
@@ -194,6 +196,7 @@ export class ProbeRunner {
         context: probe.context,
         setEntryPoint,
         signals: ProbeRunner.Signals,
+        skipNode: (node) => this.#skippedNodes.add(node),
         data: null
       };
       this.#probeCtx.set(probe, ctx);
@@ -304,6 +307,10 @@ export class ProbeRunner {
   walk(
     node: ESTree.Node
   ): null | "skip" {
+    if (this.#skippedNodes.has(node)) {
+      return "skip";
+    }
+
     this.#breakGroups.clear();
 
     let tracedIdentifierReport: TracedIdentifierReport | null | undefined;
