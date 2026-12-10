@@ -71,7 +71,7 @@ function main(
   node: ESTree.CallExpression,
   ctx: ProbeMainContext
 ) {
-  const { sourceFile, data: tracedFunction, signals } = ctx;
+  const { sourceFile, data: tracedFunction } = ctx;
 
   const commandArg = node.arguments[0];
   if (!isStringLiteral(commandArg) && !isTemplateLiteral(commandArg)) {
@@ -102,7 +102,7 @@ function main(
     location: node.loc
   });
 
-  return signals.Skip;
+  return null;
 }
 
 function initialize(
