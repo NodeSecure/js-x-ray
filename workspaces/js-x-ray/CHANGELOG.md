@@ -1,5 +1,27 @@
 # @nodesecure/js-x-ray
 
+## 17.0.0
+
+### Major Changes
+
+- [#755](https://github.com/NodeSecure/js-x-ray/pull/755) [`280f394`](https://github.com/NodeSecure/js-x-ray/commit/280f3948696007a9fb5be7f63c00c924f86a5df4) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - refactor(js-x-ray)!: remove the crypto.unsafe-prehash optional warning, neither bcryptjs nor bcrypt (>= 5.0.0) truncates its input at a null byte
+
+### Minor Changes
+
+- [#733](https://github.com/NodeSecure/js-x-ray/pull/733) [`9a4a0a0`](https://github.com/NodeSecure/js-x-ray/commit/9a4a0a04196a2d3d93754fb73099cbc458d196ab) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - refactor(js-x-ray): type-safe probe declarations via defineProbe
+
+- [#772](https://github.com/NodeSecure/js-x-ray/pull/772) [`331674b`](https://github.com/NodeSecure/js-x-ray/commit/331674bfb42a4f083cc06f7e9819858296923170) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - refactor(js-x-ray): add SourceFile.addWarning() and use it in probes instead of warnings.push(generateWarning(...))
+
+### Patch Changes
+
+- [#775](https://github.com/NodeSecure/js-x-ray/pull/775) [`f77c96f`](https://github.com/NodeSecure/js-x-ray/commit/f77c96f2c09f17804508af608ecda2bc1db5d026) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - fix(js-x-ray): keep the analysis going when an eval string does not parse
+
+- [#776](https://github.com/NodeSecure/js-x-ray/pull/776) [`799d6f8`](https://github.com/NodeSecure/js-x-ray/commit/799d6f89617561385f03259d8553bab60391bb34) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - fix(js-x-ray): read long chains of member expressions without cubic cost
+
+- [#774](https://github.com/NodeSecure/js-x-ray/pull/774) [`2f74408`](https://github.com/NodeSecure/js-x-ray/commit/2f744088d5b34430d3a0a82fa3179b5587e6f20b) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - fix(js-x-ray): run each probe once when optionalWarnings or customProbes select it more than once
+
+- [#746](https://github.com/NodeSecure/js-x-ray/pull/746) [`6985516`](https://github.com/NodeSecure/js-x-ray/commit/6985516b3e2b7e521e82833b16263456ff176785) Thanks [@ErwanRaulo](https://github.com/ErwanRaulo)! - fix(js-x-ray): restore unsafe-stmt detection of Function(...)() and new Function(...)()
+
 ## 16.2.0
 
 ### Minor Changes

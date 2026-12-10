@@ -1,5 +1,12 @@
 # @nodesecure/js-x-ray-ai
 
+## 1.0.7
+
+### Patch Changes
+
+- Updated dependencies [[`280f394`](https://github.com/NodeSecure/js-x-ray/commit/280f3948696007a9fb5be7f63c00c924f86a5df4), [`f77c96f`](https://github.com/NodeSecure/js-x-ray/commit/f77c96f2c09f17804508af608ecda2bc1db5d026), [`9a4a0a0`](https://github.com/NodeSecure/js-x-ray/commit/9a4a0a04196a2d3d93754fb73099cbc458d196ab), [`799d6f8`](https://github.com/NodeSecure/js-x-ray/commit/799d6f89617561385f03259d8553bab60391bb34), [`2f74408`](https://github.com/NodeSecure/js-x-ray/commit/2f744088d5b34430d3a0a82fa3179b5587e6f20b), [`331674b`](https://github.com/NodeSecure/js-x-ray/commit/331674bfb42a4f083cc06f7e9819858296923170), [`6985516`](https://github.com/NodeSecure/js-x-ray/commit/6985516b3e2b7e521e82833b16263456ff176785)]:
+  - @nodesecure/js-x-ray@17.0.0
+
 ## 1.0.6
 
 ### Patch Changes
