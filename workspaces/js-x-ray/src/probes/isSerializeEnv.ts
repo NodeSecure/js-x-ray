@@ -80,24 +80,25 @@ function validateProcessEnv(
 }
 
 function defaultHandler(
-  node: ESTree.Node,
+  node: ESTree.CallExpression,
   ctx: ProbeMainContext
 ) {
-  const { sourceFile, signals } = ctx;
+  const { sourceFile } = ctx;
 
   sourceFile.addWarning("serialize-environment", {
     value: "JSON.stringify(process.env)",
     location: node.loc
   });
+  ctx.skipNode(node.arguments[0]);
 
-  return signals.Skip;
+  return null;
 }
 
 function processEnvHandler(
   node: ESTree.Node,
   ctx: ProbeMainContext
 ) {
-  const { sourceFile, signals } = ctx;
+  const { sourceFile } = ctx;
 
   // Only trigger warning in aggressive mode
   if (sourceFile.sensitivity !== "aggressive") {
@@ -109,7 +110,7 @@ function processEnvHandler(
     location: node.loc
   });
 
-  return signals.Skip;
+  return null;
 }
 
 function initialize(

@@ -29,10 +29,10 @@ function main(
   node: ESTree.CallExpression,
   ctx: ProbeMainContext
 ) {
-  const { sourceFile, data: calleeName, signals } = ctx;
+  const { sourceFile, data: calleeName } = ctx;
 
   if (!calleeName) {
-    return signals.Skip;
+    return;
   }
   if (
     calleeName === "Function" &&
@@ -40,7 +40,9 @@ function main(
     isLiteral(node.callee.arguments[0]) &&
     node.callee.arguments[0].value === "return this"
   ) {
-    return signals.Skip;
+    ctx.skipNode(node.callee);
+
+    return;
   }
 
   sourceFile.addWarning("unsafe-stmt", {
@@ -48,7 +50,10 @@ function main(
     location: node.loc
   });
 
-  return signals.Skip;
+  // eval("x")(...) or Function("...")(): the callee is the construction we just reported
+  if (isFunctionConstruction(node.callee)) {
+    ctx.skipNode(node.callee);
+  }
 }
 
 function isFunctionCallee(

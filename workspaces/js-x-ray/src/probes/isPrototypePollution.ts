@@ -29,17 +29,21 @@ function main(
   options: {
     sourceFile: SourceFile;
     data?: string;
-    signals: { Skip: symbol; };
+    skipNode: (node: ESTree.Node) => void;
   }
 ) {
-  const { sourceFile, data, signals } = options;
+  const { sourceFile, data } = options;
 
   sourceFile.addWarning("prototype-pollution", {
     value: data === "literal" ? "__proto__" : data!,
     location: node.loc ?? null
   });
 
-  return data === "literal" ? undefined : signals.Skip;
+  if (data !== "literal") {
+    const memberExpr = node as ESTree.MemberExpression;
+    options.skipNode(memberExpr.object);
+    options.skipNode(memberExpr.property);
+  }
 }
 
 export default defineProbe({
